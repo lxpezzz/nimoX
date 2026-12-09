@@ -85,6 +85,21 @@ export async function initCinematicHero() {
       visual.innerHTML = link.innerHTML;
       link.replaceWith(visual);
     });
+    // Evita duplicar encabezados semánticos (H2/H3) antes del H1 en la réplica decorativa.
+    replica.querySelectorAll('h1, h2, h3, h4, h5, h6').forEach(heading => {
+      const visual = document.createElement('div');
+      for (const attribute of heading.attributes) {
+        if (
+          attribute.name === 'class' ||
+          attribute.name === 'style' ||
+          attribute.name.startsWith('data-astro-cid-')
+        ) {
+          visual.setAttribute(attribute.name, attribute.value);
+        }
+      }
+      visual.innerHTML = heading.innerHTML;
+      heading.replaceWith(visual);
+    });
     replica.querySelectorAll('button, input, select, textarea, [tabindex]').forEach(element => element.remove());
     projection.replaceChildren(replica);
     return replica;
