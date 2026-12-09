@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://7dstudio.es/sitemap-index.xml
+Sitemap: https://nimox.es/sitemap-index.xml

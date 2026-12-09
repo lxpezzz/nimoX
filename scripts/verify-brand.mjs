@@ -4,7 +4,7 @@ import { readFile, access, readdir } from 'node:fs/promises';
 
 const read = path => readFile(path, 'utf8');
 const brandRoot = 'brand';
-const activeOrigin = (process.env.PUBLIC_SITE_URL?.trim() || 'https://7dstudio.es').replace(/\/+$/, '');
+const activeOrigin = (process.env.PUBLIC_SITE_URL?.trim() || 'https://nimox.es').replace(/\/+$/, '');
 
 // Verificar favicons y archivos PWA copiados desde brand/favicons/
 for (const [source, target] of [
@@ -32,9 +32,11 @@ const pages = (await readdir('dist', { recursive: true }))
 
 for (const page of pages) {
   const html = await read(`dist/${page}`);
-  // Excluir únicamente el dominio operativo actual y correo activo (pendientes de migración autorizada).
-  const withoutActiveDomain = html.replace(/7dstudio\.es(?:@gmail\.com)?/gi, '');
-  assert.ok(!/7d\s?studio|logo-7dstudio|7dstudio-logo|7dstudio-isotipo|simbolo-7dstudio|simbolometal-7d/i.test(withoutActiveDomain), `Referencia comercial o recurso antiguo en ${page}`);
+  // Excluir únicamente las excepciones activas conservadas temporalmente (correo y subdominios de demos).
+  const withoutAllowedLegacy = html
+    .replace(/7dstudio\.es@gmail\.com/gi, '')
+    .replace(/https:\/\/(?:peluqueria|asesoria)\.7dstudio\.es\/?/gi, '');
+  assert.ok(!/7d\s?studio|logo-7dstudio|7dstudio-logo|7dstudio-isotipo|simbolo-7dstudio|simbolometal-7d/i.test(withoutAllowedLegacy), `Referencia comercial o recurso antiguo en ${page}`);
   assert.match(html, /src="\/_astro\/nimox-logo-primary\.[^" ]+\.svg"/, `Logo principal nimoX en ${page}`);
   assert.ok(html.includes('href="/favicons/apple-touch-icon.png"'), `Apple touch icon en ${page}`);
   assert.ok(html.includes('href="/favicons/site.webmanifest"'), `Web manifest en ${page}`);

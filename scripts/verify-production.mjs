@@ -49,13 +49,13 @@ try {
     titles.add(metadata.title);
     descriptions.add(metadata.description);
     assert.equal(await page.locator('h1').count(), 1, route);
-    assert.equal(metadata.canonical, `https://7dstudio.es${route}`);
+    assert.equal(metadata.canonical, `https://nimox.es${route}`);
     assert.equal(metadata.ogUrl, metadata.canonical);
     assert.equal(metadata.ogTitle, metadata.title);
     assert.equal(metadata.ogDescription, metadata.description);
     assert.equal(metadata.twitterTitle, metadata.title);
     assert.equal(metadata.twitterDescription, metadata.description);
-    assert.equal(new URL(metadata.twitterImage).origin, 'https://7dstudio.es');
+    assert.equal(new URL(metadata.twitterImage).origin, 'https://nimox.es');
     assert.equal(/noindex/.test(metadata.robots), legalRoutes.includes(route) || route.startsWith('/demos/') || route === '/404.html');
     assert.ok(metadata.schema.every(schema => schema['@type'] && schema['@context']));
     for (const form of metadata.forms) {
@@ -65,10 +65,10 @@ try {
       assert.equal(form.consent, true);
       assert.equal(form.keys, 1);
     }
-    assert.equal(new URL(metadata.ogImage).origin, 'https://7dstudio.es');
+    assert.equal(new URL(metadata.ogImage).origin, 'https://nimox.es');
     for (const resource of [...metadata.resources, new URL(metadata.ogImage).pathname, new URL(metadata.twitterImage).pathname]) {
       const url = new URL(resource, qaURL);
-      if (!['https://7dstudio.es', new URL(qaURL).origin].includes(url.origin)) continue;
+      if (!['https://nimox.es', new URL(qaURL).origin].includes(url.origin)) continue;
       const localURL = new URL(url.pathname, qaURL).href;
       if (resourceCache.has(localURL)) continue;
       const asset = await page.request.get(localURL);
@@ -148,7 +148,7 @@ try {
   const directives = htaccess.split('\n').filter(line => !line.trim().startsWith('#')).join('\n');
   assert.ok(!/Strict-Transport-Security|Content-Security-Policy/i.test(directives));
   assert.match(directives, /ErrorDocument 404 \/404\.html/);
-  assert.match(directives, /https:\/\/7dstudio\.es%\{REQUEST_URI\}/);
+  assert.match(directives, /https:\/\/nimox\.es%\{REQUEST_URI\}/);
    const home = await readFile('dist/index.html', 'utf8');
    const socialPath = new URL(home.match(/property="og:image" content="([^"]+)"/)[1]).pathname;
    assert.ok(socialPath.endsWith('.webp'));
@@ -157,7 +157,7 @@ try {
    assert.equal(webp.toString('ascii', 8, 12), 'WEBP');
   const hash = data => createHash('sha256').update(data).digest('hex');
   assert.equal(hash(await readFile('dist/manrope-OFL.txt')), hash(await readFile('node_modules/@fontsource-variable/manrope/LICENSE')));
-  assert.match(await readFile('dist/robots.txt', 'utf8'), /Sitemap: https:\/\/7dstudio\.es\/sitemap-index\.xml/);
+  assert.match(await readFile('dist/robots.txt', 'utf8'), /Sitemap: https:\/\/nimox\.es\/sitemap-index\.xml/);
   assert.match(await readFile('src/data/legal.ts', 'utf8'), /publicationReady: false/);
   assert.ok(webCareTerms.includes('19 €/mes + IVA'));
   await writeFile(`${output}/production.json`, JSON.stringify({ results, responsive, localResources: resourceCache.size, artifactFiles: files.length, privateFiles: 0, ogSize: '1200x630', fontLicense: 'exact copy', apacheLiteSpeedRuntime: 'NOT TESTED: no server access', realSubmissions: 0 }, null, 2));

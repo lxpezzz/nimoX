@@ -4,7 +4,7 @@ import { readFile, readdir, access, mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
 const read = file => readFile(file, 'utf8');
-const activeOrigin = (process.env.PUBLIC_SITE_URL?.trim() || 'https://7dstudio.es').replace(/\/+$/, '');
+const activeOrigin = (process.env.PUBLIC_SITE_URL?.trim() || 'https://nimox.es').replace(/\/+$/, '');
 const sitemapFiles = (await readdir('dist')).filter(name => /^sitemap.*\.xml$/.test(name));
 const sitemap = (await Promise.all(sitemapFiles.map(name => read(join('dist', name))))).join('\n');
 const pending = ['/aviso-legal/', '/politica-de-privacidad/', '/politica-de-cookies/', '/condiciones-de-contratacion/'];

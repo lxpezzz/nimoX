@@ -57,8 +57,8 @@ try {
     assert.equal(await page.locator('form').count(), 1);
     assert.equal(await page.locator('canvas, iframe').count(), 0);
     assert.match(await page.title(), /SEO local en Castellón/);
-    assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'), 'https://7dstudio.es/seo-local/');
-    assert.equal(await page.locator('meta[property="og:url"]').getAttribute('content'), 'https://7dstudio.es/seo-local/');
+    assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'), 'https://nimox.es/seo-local/');
+    assert.equal(await page.locator('meta[property="og:url"]').getAttribute('content'), 'https://nimox.es/seo-local/');
     assert.ok((await page.locator('meta[name="description"]').getAttribute('content')).length > 80);
     const schemas = await page.locator('script[type="application/ld+json"]').allTextContents();
     assert.ok(schemas.map(JSON.parse).some(schema => schema['@type'] === 'BreadcrumbList'));
@@ -125,7 +125,7 @@ try {
   const page = await context.newPage();
   await page.goto(url, { waitUntil: 'networkidle' });
   assert.equal(await page.title(), 'Diseño web y SEO local en Castellón | nimoX');
-  assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'), 'https://7dstudio.es/');
+  assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'), 'https://nimox.es/');
   assert.equal(await page.locator('.header .nav a[href="/seo-local/"]').count(), 1);
   await page.evaluate(() => scrollTo({ top: innerHeight * 1.5, behavior: 'instant' }));
   await page.waitForTimeout(300);

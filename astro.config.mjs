@@ -2,9 +2,8 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import { legal, legalLinks } from './src/data/legal.ts';
 
-// Dominio operativo actual (7dstudio.es). Preparado para migrar a https://nimox.es
-// mediante PUBLIC_SITE_URL o actualizando este valor tras autorización expresa.
-const siteUrl = (process.env.PUBLIC_SITE_URL?.trim() || 'https://7dstudio.es').replace(/\/+$/, '');
+// Dominio principal de producción (https://nimox.es). Sobrescribible con PUBLIC_SITE_URL.
+const siteUrl = (process.env.PUBLIC_SITE_URL?.trim() || 'https://nimox.es').replace(/\/+$/, '');
 
 export default defineConfig({
   site: siteUrl,

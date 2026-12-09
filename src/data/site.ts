@@ -3,14 +3,12 @@ import { legal, legalLinks } from './legal';
 const identityComplete = Boolean(legal.entityName && legal.taxId && legal.address && legal.email);
 // Web3Forms proporciona una clave pública para formularios de navegador.
 const web3formsKey = import.meta.env.PUBLIC_WEB3FORMS_KEY?.trim() || '4b3c35fa-8f49-43d1-abb4-d0ff176c5677';
-// Dominio operativo actual; no migrar a nimox.es sin autorización expresa.
-// Cuando se apruebe la migración, definir PUBLIC_SITE_URL=https://nimox.es o actualizar el valor por defecto.
-const activeSiteUrl = (import.meta.env.PUBLIC_SITE_URL?.trim() || 'https://7dstudio.es').replace(/\/+$/, '');
+// Dominio principal de producción; sobrescribible mediante PUBLIC_SITE_URL.
+const activeSiteUrl = (import.meta.env.PUBLIC_SITE_URL?.trim() || 'https://nimox.es').replace(/\/+$/, '');
 
 export const site = {
   name: 'nimoX',
   url: activeSiteUrl,
-  futureDomain: 'nimox.es',
   title: 'Diseño web y SEO local en Castellón | nimoX',
   description: 'Diseño web, SEO local y productos QR/NFC en Castellón. Webs a medida, Google Maps y soportes para negocios. Calcula tu presupuesto.',
   phone: '621 200 800',

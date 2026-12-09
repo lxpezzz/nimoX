@@ -21,8 +21,8 @@ reales del alojamiento.
 Después de configurar el servidor, comprobar con GET (no solo HEAD):
 
 ```powershell
-curl.exe -i https://7dstudio.es/ruta-inexistente-qa/
-curl.exe -i https://7dstudio.es/carpeta-inexistente-qa/otra-pagina
+curl.exe -i https://nimox.es/ruta-inexistente-qa/
+curl.exe -i https://nimox.es/carpeta-inexistente-qa/otra-pagina
 ```
 
 Ambas deben conservar **HTTP 404**, mostrar «404. No encontramos esta página.»

@@ -1,6 +1,5 @@
-# nimoX: sitio Astro estático actualmente servido en la raíz de 7dstudio.es.
-# Pendiente de migración autorizada al dominio nimox.es.
-# Preparado, NO aplicado al servidor. Revisar docs/produccion-lucushost.md.
+# nimoX: sitio Astro estático servido en la raíz de nimox.es.
+# Preparado para producción. Revisar docs/produccion-lucushost.md antes de desplegar.
 # Requiere HTTPS en origen, sin terminación TLS en un proxy no configurado.
 
 DirectoryIndex index.html
@@ -17,9 +16,9 @@ ErrorDocument 404 /404.html
   RewriteRule ^\.well-known/(acme-challenge|pki-validation)/ - [L]
 
   # Destino constante: no se construye una redirección con el Host del cliente.
-  RewriteCond %{HTTP_HOST} !^7dstudio\.es$ [NC,OR]
+  RewriteCond %{HTTP_HOST} !^nimox\.es$ [NC,OR]
   RewriteCond %{HTTPS} !=on
-  RewriteRule ^ https://7dstudio.es%{REQUEST_URI} [R=301,L,NE]
+  RewriteRule ^ https://nimox.es%{REQUEST_URI} [R=301,L,NE]
 
   # Solo peticiones explícitas: no redirigir el DirectoryIndex interno.
   RewriteCond %{THE_REQUEST} \s/+(.*/)?index\.html[?\s] [NC]

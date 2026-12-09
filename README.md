@@ -23,11 +23,11 @@ Subir únicamente el contenido de `dist/` al directorio público del servidor (L
 - `src/styles/global.css` expone los tokens oficiales `--nimox-navy`, `--nimox-terracotta`, `--nimox-terracotta-dark`, `--nimox-terracotta-deep`, `--nimox-coral-light` y `--nimox-cream`.
 - Tras compilar, ejecutar `node scripts/verify-brand.mjs` para verificar que los recursos publicados en todas las páginas de nimoX coinciden exactamente con `brand/`. La demo `/demos/huella/` conserva su identidad propia de ejemplo.
 
-## Configuración de marca y futura migración de dominio
+## Configuración de marca y dominio
 
-- `src/data/site.ts` centraliza el nombre comercial (`nimoX`), el dominio operativo actual (`https://7dstudio.es`), la referencia del futuro dominio (`nimox.es`), teléfono, WhatsApp, navegación y estado de formularios.
-- `astro.config.mjs` y `src/data/site.ts` admiten la variable de entorno `PUBLIC_SITE_URL` para facilitar el cambio futuro a `https://nimox.es` cuando se autorice la migración efectiva de dominio.
-- **No activar la migración a `nimox.es`** sin actualizar previamente DNS, certificado SSL, `public/robots.txt`, `public/.htaccess`, el correo corporativo en `src/data/legal.ts`, los subdominios de demos (`src/data/projects.ts`) y las redirecciones 301 desde `7dstudio.es`.
+- `src/data/site.ts` centraliza el nombre comercial (`nimoX`), el dominio principal (`https://nimox.es`), teléfono, WhatsApp, navegación y estado de formularios.
+- `astro.config.mjs` y `src/data/site.ts` admiten la variable de entorno `PUBLIC_SITE_URL` para sobrescribir el dominio si es necesario.
+- **Antes de activar `nimox.es` en producción**, verificar DNS, certificado SSL (para `nimox.es` y `www.nimox.es`) y las redirecciones 301 desde el dominio anterior. De momento se mantienen temporalmente el correo en `src/data/legal.ts` (`7dstudio.es@gmail.com`) y los subdominios de las demos (`src/data/projects.ts`) hasta completar su traslado.
 
 ## Hero cinematográfico
 

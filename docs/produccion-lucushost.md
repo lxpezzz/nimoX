@@ -6,7 +6,7 @@ estén pendientes la revisión legal/comercial y las comprobaciones operativas.*
 ## Artefacto
 
 1. Ejecutar `npm run check`, `npm run build` y las regresiones de `scripts/README.md`.
-2. Revisar `docs/md/RESUMEN_FASE4_7DSTUDIO.md` y los pendientes con el titular.
+2. Revisar los pendientes legales y comerciales con el titular (`src/data/legal.ts`).
 3. La salida es estática: subir **solo el contenido de `dist/`**, no la carpeta
    contenedora ni el repositorio. No se necesita Node, PHP, `npm install` ni un
    adaptador Astro en el hosting para servir esta web.
@@ -29,8 +29,8 @@ hashes anteriores el tiempo necesario.
 
 ## Supuestos de la configuración preparada
 
-- Dominio canónico `https://7dstudio.es`, instalado en la **raíz**, no subcarpeta.
-- Certificado válido para `7dstudio.es` y `www.7dstudio.es` antes de redirigir.
+- Dominio canónico `https://nimox.es`, instalado en la **raíz**, no subcarpeta.
+- Certificado válido para `nimox.es` y `www.nimox.es` antes de redirigir (y redirección 301 desde el dominio anterior si aplica).
 - LiteSpeed con compatibilidad Apache 2.4 y permisos de `.htaccess` para
   `DirectoryIndex`, `ErrorDocument`, reescritura, cabeceras, filtros y acceso.
 - HTTPS reconocido por el servidor de origen. **No se confía en un
@@ -51,7 +51,7 @@ sintaxis ni acreditar su interpretación exacta en la cuenta contratada.
 | Área | Preparado | Pendiente de comprobar en el hosting |
 |---|---|---|
 | Astro | `output: static`, dominio HTTPS sin www y `trailingSlash: always` | Document root correcto y MIME de JS/CSS/fuentes |
-| Redirecciones | HTTP y www → `https://7dstudio.es`, 301, destino constante, ruta y query conservadas | Certificados, ausencia de bucles y convivencia con Force HTTPS de cPanel |
+| Redirecciones | HTTP y www → `https://nimox.es`, 301, destino constante, ruta y query conservadas | Certificados, ausencia de bucles y convivencia con Force HTTPS de cPanel |
 | Rutas | Directorios con `index.html`; eliminación de `index.html` explícito | Barra final de directorios y ruta anidada, sin transformar URLs inexistentes en 200 |
 | Certificados | Excepción de `/.well-known/acme-challenge/` y `pki-validation/` | AutoSSL/renovación y tratamiento real de esas rutas por cPanel |
 | Caché | `_astro/` existente: un año e immutable; otros assets: un día; HTML/XML/TXT: revalidación | `Cache-Control`, ETag/Last-Modified, 304 y posibles reglas del panel/CDN |
@@ -105,17 +105,17 @@ retención, plan ni destinatario. Revisar en la cuenta de Web3Forms y el buzón:
 Ejemplos manuales (no se han ejecutado contra producción en esta fase):
 
 ```powershell
-curl.exe -I http://7dstudio.es/diseno-web/?qa=1
-curl.exe -I http://www.7dstudio.es/diseno-web/?qa=1
-curl.exe -I https://www.7dstudio.es/diseno-web/?qa=1
-curl.exe -I https://7dstudio.es/diseno-web
-curl.exe -I https://7dstudio.es/diseno-web/index.html
-curl.exe -i https://7dstudio.es/ruta-inexistente-qa/
-curl.exe -i https://7dstudio.es/carpeta-inexistente-qa/otra-pagina
-curl.exe -i https://7dstudio.es/inexistente-qa.html
-curl.exe -I -H "Accept-Encoding: gzip, br" https://7dstudio.es/
-curl.exe -I https://7dstudio.es/robots.txt
-curl.exe -I https://7dstudio.es/sitemap-index.xml
+curl.exe -I http://nimox.es/diseno-web/?qa=1
+curl.exe -I http://www.nimox.es/diseno-web/?qa=1
+curl.exe -I https://www.nimox.es/diseno-web/?qa=1
+curl.exe -I https://nimox.es/diseno-web
+curl.exe -I https://nimox.es/diseno-web/index.html
+curl.exe -i https://nimox.es/ruta-inexistente-qa/
+curl.exe -i https://nimox.es/carpeta-inexistente-qa/otra-pagina
+curl.exe -i https://nimox.es/inexistente-qa.html
+curl.exe -I -H "Accept-Encoding: gzip, br" https://nimox.es/
+curl.exe -I https://nimox.es/robots.txt
+curl.exe -I https://nimox.es/sitemap-index.xml
 ```
 
 No basta comprobar HEAD: revisar también GET y el contenido de las respuestas.

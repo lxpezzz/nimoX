@@ -1,4 +1,4 @@
-# Huella — Demo 7DStudio
+# Huella — Demo nimoX
 
 Demo ficticia de peluquería canina integrada en el proyecto Astro principal.
 
@@ -10,4 +10,4 @@ Demo ficticia de peluquería canina integrada en el proyecto Astro principal.
 
 Conserva el diseño original de Huella. Los datos de contacto y las opiniones
 pertenecen a la demostración, no a un negocio real. La página tiene `noindex`
-y queda fuera del sitemap de 7DStudio.
+y queda fuera del sitemap de nimoX.
