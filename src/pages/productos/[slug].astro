@@ -1,0 +1,444 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Header from "../../components/layout/Header.astro";
+import Footer from "../../components/layout/Footer.astro";
+import ProductVisual from "../../components/products/ProductVisual.astro";
+import ProductIcon from "../../components/products/ProductIcon.astro";
+import ProductContact from "../../components/products/ProductContact.astro";
+import { getCollection, render, type CollectionEntry } from "astro:content";
+import { site } from "../../data/site";
+import "../../styles/products.css";
+
+export async function getStaticPaths() {
+  const entries = await getCollection("productos");
+  return entries.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+interface Props {
+  entry: CollectionEntry<"productos">;
+}
+
+const { entry } = Astro.props;
+const { data } = entry;
+const { Content } = await render(entry);
+const pageUrl = `${site.url}/productos/${entry.id}/`;
+
+const stepIcons = ["product", "social", "settings"] as const;
+
+const structuredData = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: data.title,
+    serviceType: data.title,
+    description: data.seoDescription,
+    url: pageUrl,
+    provider: { "@id": `${site.url}/#business` },
+    areaServed: [
+      { "@type": "City", name: "Castellón de la Plana" },
+      { "@type": "AdministrativeArea", name: "Provincia de Castellón" },
+    ],
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Inicio", item: `${site.url}/` },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Productos QR y NFC",
+        item: `${site.url}/productos/`,
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: data.breadcrumbLabel,
+        item: pageUrl,
+      },
+    ],
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: data.faqs.map((faq) => ({
+      "@type": "Question",
+      name: faq.question,
+      acceptedAnswer: { "@type": "Answer", text: faq.answer },
+    })),
+  },
+];
+---
+
+<BaseLayout
+  title={data.seoTitle}
+  description={data.seoDescription}
+  structuredData={structuredData}
+>
+  <Header />
+  <main id="contenido" class="products-page product-landing">
+    <nav class="container products-breadcrumb" aria-label="Ruta de navegación">
+      <a href="/">Inicio</a>
+      <span aria-hidden="true">/</span>
+      <a href="/productos/">Productos QR y NFC</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{data.breadcrumbLabel}</span>
+    </nav>
+
+    <section class="products-hero container" aria-labelledby="product-landing-title">
+      <div class="products-hero__copy">
+        <p class="products-eyebrow">{data.eyebrow}</p>
+        <h1 id="product-landing-title">
+          {data.headline} <span class="heading-accent">{data.headlineAccent}</span>
+        </h1>
+        <p class="products-intro">{data.intro}</p>
+        <div class="products-actions">
+          <a class="products-button" href="#contacto-productos">
+            Solicitar presupuesto <ProductIcon name="arrow" size={19} />
+          </a>
+          <a class="products-link" href="#detalles-producto">
+            Ver especificaciones <ProductIcon name="arrow" size={18} />
+          </a>
+        </div>
+      </div>
+      <figure class="product-landing__figure">
+        <div class="product-landing__visual">
+          <ProductVisual format={data.format} />
+        </div>
+        <figcaption>{data.illustrationNote}</figcaption>
+      </figure>
+    </section>
+
+    <section
+      class="products-section product-landing__highlights container"
+      aria-labelledby="product-highlights-title"
+    >
+      <div class="products-section-heading products-section-heading--split">
+        <div>
+          <p class="products-eyebrow">VENTAJAS PRÁCTICAS</p>
+          <h2 id="product-highlights-title">
+            {data.highlightsHeadingLead} <span class="heading-emphasis">{data.highlightsHeadingAccent}</span>
+          </h2>
+        </div>
+        <p>
+          Preparado a medida para negocios locales en Castellón de la Plana y
+          provincia, con diseño cuidado y configuración verificada antes de la
+          entrega.
+        </p>
+      </div>
+      <div class="product-landing__cards">
+        {
+          data.highlights.map((item, index) => (
+            <article class="product-landing__card">
+              <span class="product-landing__index" aria-hidden="true">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <section
+      id="detalles-producto"
+      class="product-landing__details products-section"
+      aria-labelledby="product-specs-title"
+    >
+      <div class="container product-landing__details-layout">
+        <div class="product-landing__prose">
+          <Content />
+        </div>
+        <aside class="product-landing__sidebar" aria-labelledby="product-specs-title">
+          <p class="products-eyebrow">FICHA TÉCNICA</p>
+          <h2 id="product-specs-title">Especificaciones y usos</h2>
+          <dl class="product-landing__specs">
+            {
+              data.specs.map((spec) => (
+                <div>
+                  <dt>{spec.label}</dt>
+                  <dd>{spec.value}</dd>
+                </div>
+              ))
+            }
+          </dl>
+          <p class="product-landing__ideal-label">IDEAL PARA</p>
+          <ul class="product-landing__ideal" role="list">
+            {data.idealFor.map((sector) => <li>{sector}</li>)}
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section
+      class="products-section container"
+      aria-labelledby="product-steps-title"
+    >
+      <div class="products-section-heading">
+        <h2 id="product-steps-title">Cómo lo preparamos contigo.</h2>
+        <p>
+          Acordamos diseño, enlace de destino y presupuesto antes de preparar el
+          pedido, sin compra online a ciegas.
+        </p>
+      </div>
+      <ol class="products-process" role="list">
+        {
+          data.steps.map((step, index) => (
+            <li>
+              <span class="products-process__icon" aria-hidden="true">
+                <ProductIcon name={stepIcons[index % stepIcons.length]} size={28} />
+              </span>
+              <h3>{step.title}</h3>
+              <p>{step.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    <section
+      class="products-faq products-section container"
+      id="preguntas-producto"
+      aria-labelledby="product-landing-faq-title"
+    >
+      <div>
+        <h2 id="product-landing-faq-title">
+          Preguntas frecuentes antes de encargar.
+        </h2>
+        <div class="products-faq__links">
+          {
+            data.relatedLinks.map((link) => (
+              <a class="products-link" href={link.href}>
+                {link.label} <ProductIcon name="arrow" size={18} />
+              </a>
+            ))
+          }
+        </div>
+      </div>
+      <div>
+        {
+          data.faqs.map((faq) => (
+            <details>
+              <summary>
+                <span>{faq.question}</span>
+                <span class="products-faq__indicator" aria-hidden="true" />
+              </summary>
+              <p>{faq.answer}</p>
+            </details>
+          ))
+        }
+      </div>
+    </section>
+
+    <ProductContact
+      defaultProduct={data.productId}
+      sourceLabel={`Landing Producto · /productos/${entry.id}/`}
+      headingLead={data.contactLead}
+      headingAccent={data.contactAccent}
+      intro={data.contactIntro}
+    />
+  </main>
+  <Footer />
+</BaseLayout>
+
+<style>
+  .product-landing h1 {
+    max-width: 18ch;
+  }
+  .product-landing__figure {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--products-line);
+    border-radius: 14px;
+    background: var(--products-light);
+  }
+  .product-landing__visual {
+    display: grid;
+    place-items: center;
+    min-height: 360px;
+    padding: 32px 24px;
+  }
+  .product-landing__visual :global(.product-visual) {
+    width: 100%;
+    background: transparent;
+  }
+  .product-landing__figure figcaption {
+    padding: 14px 22px;
+    border-top: 1px solid var(--products-line);
+    color: var(--products-muted);
+    font-size: 11px;
+    line-height: 1.6;
+  }
+  .product-landing__highlights {
+    border-top: 1px solid var(--products-line);
+  }
+  .product-landing__cards {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 22px;
+  }
+  .product-landing__card {
+    padding: 24px;
+    border: 1px solid var(--products-line);
+    border-radius: 12px;
+    background: #fff;
+  }
+  .product-landing__index {
+    display: inline-block;
+    margin-bottom: 14px;
+    color: var(--products-accent);
+    font-size: 11px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  .product-landing__card h3 {
+    font-size: 18px;
+    line-height: 1.3;
+  }
+  .product-landing__card p {
+    margin-top: 10px;
+    color: var(--products-muted);
+    font-size: 14px;
+    line-height: 1.75;
+  }
+  .product-landing__details {
+    background: var(--products-light);
+  }
+  .product-landing__details-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    align-items: start;
+    gap: 56px;
+  }
+  .product-landing__prose {
+    min-width: 0;
+    color: #2c272c;
+    font-size: 16px;
+    line-height: 1.85;
+  }
+  .product-landing__prose :global(h2) {
+    margin: 0 0 16px;
+    font-size: clamp(24px, 2.4vw, 32px);
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+  }
+  .product-landing__prose :global(* + h2) {
+    margin-top: 34px;
+  }
+  .product-landing__prose :global(p) {
+    margin: 0 0 16px;
+    color: #3d353d;
+  }
+  .product-landing__prose :global(ul),
+  .product-landing__prose :global(ol) {
+    display: block;
+    margin: 0 0 20px;
+    padding-left: 22px;
+  }
+  .product-landing__prose :global(ul) {
+    list-style: disc;
+  }
+  .product-landing__prose :global(ol) {
+    list-style: decimal;
+  }
+  .product-landing__prose :global(li) {
+    display: list-item;
+    margin-bottom: 12px;
+    color: #3d353d;
+  }
+  .product-landing__prose :global(strong) {
+    color: var(--products-ink);
+    font-weight: 650;
+  }
+  .product-landing__prose :global(a) {
+    color: var(--products-dark);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .product-landing__prose :global(a:hover) {
+    color: var(--products-ink);
+  }
+  .product-landing__sidebar {
+    min-width: 0;
+    padding: 28px;
+    border: 1px solid #cbbdc7;
+    border-radius: 14px;
+    background: var(--products-paper);
+  }
+  .product-landing__sidebar h2 {
+    margin-top: 10px;
+    font-size: 24px;
+    line-height: 1.25;
+  }
+  .product-landing__specs {
+    margin: 20px 0 0;
+  }
+  .product-landing__specs > div {
+    padding-block: 12px;
+    border-bottom: 1px solid var(--products-line);
+  }
+  .product-landing__specs dt {
+    color: var(--products-muted);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .product-landing__specs dd {
+    margin: 5px 0 0;
+    color: var(--products-ink);
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .product-landing__ideal-label {
+    margin: 22px 0 12px;
+    color: var(--products-dark);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+  }
+  .product-landing__ideal {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .product-landing__ideal li {
+    padding: 5px 10px;
+    border: 1px solid var(--products-line);
+    border-radius: 5px;
+    background: #fff;
+    color: var(--products-dark);
+    font-size: 12px;
+    line-height: 1.5;
+  }
+  @media (max-width: 1023px) {
+    .product-landing__cards {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .product-landing__details-layout {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 36px;
+    }
+  }
+  @media (max-width: 599px) {
+    .product-landing__visual {
+      min-height: 280px;
+      padding: 20px 16px;
+    }
+    .product-landing__cards {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .product-landing__sidebar {
+      padding: 22px 18px;
+    }
+  }
+</style>

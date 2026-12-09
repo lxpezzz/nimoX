@@ -1,0 +1,917 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Header from "../components/layout/Header.astro";
+import Footer from "../components/layout/Footer.astro";
+import SeoContact from "../components/seo-local/SeoContact.astro";
+import SearchPreview from "../components/seo-local/SearchPreview.astro";
+import ProfileComparison from "../components/seo-local/ProfileComparison.astro";
+import SeoPlans from "../components/seo-local/SeoPlans.astro";
+import {
+  Search,
+  Store,
+  Phone,
+  MessageCircle,
+  SearchCheck,
+  FilePenLine,
+  Star,
+  ChartNoAxesColumnIncreasing,
+} from "lucide";
+import { site } from "../data/site";
+import { seoFaqs as faqs } from "../data/serviceFaqs";
+import { formatEmphasizedText } from "../utils/format-text";
+
+const title = `SEO local en Castellón y Google Maps desde 129 € | ${site.name}`;
+const description =
+  "Posicionamiento SEO local en Castellón y optimización del Perfil de Empresa en Google Maps. Gestión de reseñas y planes claros de 129 € y 179 €/mes.";
+const contactUrl = new URL(site.whatsapp);
+contactUrl.searchParams.set(
+  "text",
+  "Hola, me gustaría mejorar la visibilidad local de mi negocio. ¿Podemos hablar?",
+);
+const contactHref = contactUrl.href;
+const work = [
+  {
+    id: "analysis",
+    icon: SearchCheck,
+    label: "TU PUNTO DE PARTIDA",
+    title: "Analizamos tu presencia",
+    text: "Revisamos cómo aparece tu negocio en Google y detectamos oportunidades de mejora.",
+  },
+  {
+    id: "information",
+    icon: FilePenLine,
+    label: "INFORMACIÓN QUE AYUDA",
+    title: "Mejoramos tu información",
+    text: "Cuidamos tus servicios, horarios, fotografías y datos para que tus clientes encuentren lo que necesitan.",
+    link: {
+      href: "/blog/optimizar-perfil-empresa-google-castellon/",
+      label: "Guía: 7 ajustes para tu Perfil de Empresa en Google",
+    },
+  },
+  {
+    id: "reviews",
+    icon: Star,
+    label: "CONFIANZA Y REPUTACIÓN",
+    title: "Cuidamos tus reseñas",
+    text: "Respondemos a las reseñas de Google de forma profesional y personalizada, cuidando la imagen de tu negocio.",
+    link: {
+      href: "/productos/expositores-resenas-google/",
+      label: "Expositores y placas NFC + QR para reseñas de Google",
+    },
+  },
+  {
+    id: "tracking",
+    icon: ChartNoAxesColumnIncreasing,
+    label: "SEGUIMIENTO",
+    title: "Revisamos la evolución",
+    text: "Analizamos las visualizaciones, interacciones y otros datos disponibles para conocer cómo evoluciona tu presencia local.",
+  },
+];
+const structuredData = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: title,
+    description,
+    url: `${site.url}/seo-local/`,
+    about: {
+      "@type": "Service",
+      name: "SEO local en Castellón",
+      serviceType: "SEO local",
+      provider: {
+        "@id": `${site.url}/#business`,
+        "@type": "Organization",
+        name: site.name,
+        url: `${site.url}/`,
+      },
+      areaServed: { "@type": "Place", name: "Castellón de la Plana, España" },
+    },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Inicio",
+        item: `${site.url}/`,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "SEO local",
+        item: `${site.url}/seo-local/`,
+      },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  structuredData={structuredData}
+>
+  <Header />
+  <main id="contenido" class="seo-page">
+    <section class="seo-hero container" aria-labelledby="seo-title">
+      <nav class="seo-hero__breadcrumb" aria-label="Ruta de navegación">
+        <a href="/">Inicio</a><span aria-hidden="true">/</span><span
+          aria-current="page">SEO local</span
+        >
+      </nav>
+      <div class="seo-hero__layout">
+        <div class="seo-hero__copy">
+          <p class="seo-page__label">SEO LOCAL EN CASTELLÓN / {site.name}</p>
+          <h1 id="seo-title">
+            <span class="seo-hero__statement"
+              >Tus próximos clientes te están buscando en Google.</span
+            >{" "}
+            <span class="seo-hero__question">¿Te encuentran a ti?</span>
+          </h1>
+          <p class="seo-hero__description">
+            Servicio de SEO local en Castellón y provincia para optimizar tu
+            Perfil de Empresa en Google Maps, cuidar tus reseñas y atraer
+            clientes cercanos.
+          </p>
+          <a
+            class="button"
+            href={contactHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            >Quiero que encuentren mi negocio <span aria-hidden="true">↗</span
+            ><span class="sr-only">
+              por WhatsApp (se abre en una pestaña nueva)</span
+            ></a
+          >
+          <a class="seo-hero__secondary" href="#como-funciona"
+            >Primero, te contamos cómo funciona <span aria-hidden="true">↓</span
+            ></a
+          >
+          <a class="seo-hero__secondary" href="#planes"
+            >Ver planes y precios <span aria-hidden="true">↓</span></a
+          >
+        </div>
+        <SearchPreview />
+      </div>
+    </section>
+
+    <section
+      id="como-funciona"
+      class="journey container"
+      aria-labelledby="journey-title"
+    >
+      <div class="seo-page__heading">
+        <h2 id="journey-title">
+          El cliente necesita algo. <span class="heading-emphasis">La pregunta es a quién encuentra.</span>
+        </h2>
+        <p>
+          Cuando alguien necesita un servicio, busca en Google, compara opciones
+          y decide a quién contactar.
+        </p>
+      </div>
+      <ol class="journey__steps">
+        <li class="journey__step journey__step--search">
+          <svg
+            class="journey__icon"
+            xmlns="http://www.w3.org/2000/svg"
+            width="32"
+            height="32"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.75"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="m21 21-4.34-4.34"></path>
+            <circle cx="11" cy="11" r="8"></circle>
+          </svg>
+          <h3>Busca</h3>
+          <p>Una persona necesita un servicio y lo busca en Google.</p>
+          <div class="journey__example">
+            <div class="journey__example-row">
+              <svg
+                class="journey__example-icon"
+                xmlns="http://www.w3.org/2000/svg"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                {Search.map(([Tag, attributes]) => <Tag {...attributes} />)}
+              </svg>
+              <span>asesoría cerca de mí</span>
+            </div>
+            <span class="journey__example-caption">Búsqueda en Google</span>
+          </div>
+        </li>
+        <li class="journey__step journey__step--compare">
+          <svg
+            class="journey__icon"
+            xmlns="http://www.w3.org/2000/svg"
+            width="32"
+            height="32"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.75"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M12 3v18"></path>
+            <path d="m19 8 3 8a5 5 0 0 1-6 0zV7"></path>
+            <path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1"></path>
+            <path d="m5 8 3 8a5 5 0 0 1-6 0zV7"></path>
+            <path d="M7 21h10"></path>
+          </svg>
+          <h3>Compara</h3>
+          <p>
+            Encuentra distintos negocios. Consulta sus horarios, servicios,
+            fotografías y reseñas.
+          </p>
+          <div class="journey__example">
+            <div class="journey__example-rows">
+              {
+                ["Negocio A", "Negocio B"].map((name) => (
+                  <div class="journey__example-row">
+                    <svg
+                      class="journey__example-icon"
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="18"
+                      height="18"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.75"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      {Store.map(([Tag, attributes]) => (
+                        <Tag {...attributes} />
+                      ))}
+                    </svg>
+                    <span>{name}</span>
+                  </div>
+                ))
+              }
+            </div>
+            <span class="journey__example-caption">Compara opciones</span>
+          </div>
+        </li>
+        <li class="journey__step journey__step--contact">
+          <svg
+            class="journey__icon"
+            xmlns="http://www.w3.org/2000/svg"
+            width="32"
+            height="32"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.75"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M13 2a9 9 0 0 1 9 9"></path>
+            <path d="M13 6a5 5 0 0 1 5 5"></path>
+            <path
+              d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"
+            ></path>
+          </svg>
+          <h3>Contacta</h3>
+          <p>Escoge un negocio que le parece adecuado y fiable.</p>
+          <div class="journey__example">
+            <div class="journey__example-rows">
+              <div class="journey__example-row">
+                <svg
+                  class="journey__example-icon"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.75"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  {Phone.map(([Tag, attributes]) => <Tag {...attributes} />)}
+                </svg>
+                <span>Llamar</span>
+              </div>
+              <div class="journey__example-row">
+                <svg
+                  class="journey__example-icon"
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.75"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  {
+                    MessageCircle.map(([Tag, attributes]) => (
+                      <Tag {...attributes} />
+                    ))
+                  }
+                </svg>
+                <span>Escribir</span>
+              </div>
+            </div>
+            <span class="journey__example-caption">Contacta con el negocio</span
+            >
+          </div>
+        </li>
+      </ol>
+      <aside class="journey__takeaway" aria-labelledby="journey-takeaway-title">
+        <p class="journey__takeaway-label">LO QUE ESTÁ EN JUEGO</p>
+        <h3 id="journey-takeaway-title">
+          Si no te encuentran, pueden acabar eligiendo a otro negocio.
+        </h3>
+        <p class="journey__takeaway-description">
+          Por eso importa cuidar cómo aparece tu empresa cuando alguien busca lo
+          que ofreces.
+        </p>
+      </aside>
+    </section>
+
+    <ProfileComparison />
+
+    <section class="work" aria-labelledby="work-title">
+      <div class="container work__layout">
+        <div class="work__intro">
+          <p class="seo-page__label">CÓMO TE AYUDAMOS</p>
+          <h2 id="work-title">
+            Que te encuentren. <span class="heading-aside">Y entiendan por qué elegirte.</span>
+          </h2>
+          <p>
+            Nos ocupamos de traducir tu negocio a una presencia local clara,
+            útil y cuidada.
+          </p>
+        </div>
+        <div class="work__modules">
+          {
+            work.map((item) => (
+              <article class="work__module">
+                <svg
+                  class:list={["work__icon", `work__icon--${item.id}`]}
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="32"
+                  height="32"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.75"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  {item.icon.map(([Tag, attributes]) => (
+                    <Tag {...attributes} />
+                  ))}
+                </svg>
+                <p class="work__label">{item.label}</p>
+                <h3>{item.title}</h3>
+                <p>{item.text}</p>
+                {item.link && (
+                  <a class="work__link" href={item.link.href}>
+                    {item.link.label} <span aria-hidden="true">↗</span>
+                  </a>
+                )}
+              </article>
+            ))
+          }
+        </div>
+        <p class="work__scope">
+          Estos bloques explican nuestra forma de trabajar. El alcance concreto
+          depende del plan contratado.
+        </p>
+      </div>
+    </section>
+
+    <SeoPlans />
+
+    <section
+      id="preguntas-seo"
+      class="faq container"
+      aria-labelledby="faq-title"
+    >
+      <div class="faq__intro">
+        <p class="seo-page__label">SIN TECNICISMOS</p>
+        <h2 id="faq-title">Es normal tener preguntas.</h2>
+        <p>
+          Estas son algunas de las primeras que suelen surgir al hablar de
+          visibilidad local y Google Maps en Castellón.
+        </p>
+        <div class="faq__links">
+          <a class="seo-hero__secondary" href="/blog/conseguir-resenas-google-negocio-local/"
+            >Cómo conseguir más reseñas en Google sin penalizaciones <span
+              aria-hidden="true">↗</span
+            ></a
+          >
+          <a class="seo-hero__secondary" href="/diseno-web/"
+            >¿También necesitas una página web en Castellón? <span
+              aria-hidden="true">↗</span
+            ></a
+          >
+          <a class="seo-hero__secondary" href="/preguntas-frecuentes/"
+            >Ver todas las preguntas frecuentes <span aria-hidden="true">↗</span
+            ></a
+          >
+        </div>
+      </div>
+      <div class="faq__list">
+        {
+          faqs.map((faq) => (
+            <details>
+              <summary>
+                <span>
+                  {formatEmphasizedText(faq.question, faq.questionStrong).map(
+                    ({ text, tag: Tag }) => (
+                      <Tag>{text}</Tag>
+                    ),
+                  )}
+                </span>
+                <span class="faq__indicator" aria-hidden="true" />
+              </summary>
+              {faq.answer.split("\n\n").map((paragraph) => (
+                <p>
+                  {formatEmphasizedText(
+                    paragraph,
+                    faq.answerStrong,
+                    faq.answerItalic,
+                  ).map(({ text, tag: Tag }) => (
+                    <Tag>{text}</Tag>
+                  ))}
+                </p>
+              ))}
+            </details>
+          ))
+        }
+      </div>
+    </section>
+
+    <SeoContact />
+  </main>
+  <Footer />
+</BaseLayout>
+
+<style>
+  .seo-page {
+    --heading-accent: #59674f;
+    color: var(--color-ink);
+  }
+  .seo-page a:focus-visible,
+  .seo-page summary:focus-visible {
+    outline: 2px solid #47563e;
+    outline-offset: 5px;
+  }
+  .seo-page ::selection {
+    background: #dce2d5;
+    color: #171717;
+  }
+  .seo-page__label {
+    margin: 0 0 20px;
+    color: #59674f;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    line-height: 1.6;
+  }
+  .seo-hero {
+    padding-top: calc(var(--header-height) + 24px);
+    padding-bottom: 72px;
+  }
+  .seo-hero__breadcrumb {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    margin-bottom: 24px;
+    color: var(--color-muted);
+    font-size: 12px;
+  }
+  .seo-hero__breadcrumb a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .seo-hero__layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(32px, 4vw, 56px);
+    align-items: center;
+  }
+  .seo-hero__copy {
+    min-width: 0;
+  }
+  .seo-hero h1 {
+    max-width: 20ch;
+    margin: 0;
+    font-size: clamp(40px, 4.1vw, 60px);
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.04em;
+    text-wrap: balance;
+  }
+  .seo-hero__statement,
+  .seo-hero__question {
+    display: block;
+  }
+  .seo-hero__question {
+    margin-top: 0.2em;
+    color: #60734f;
+  }
+  .seo-hero__description {
+    max-width: 43ch;
+    margin: 24px 0 28px;
+    color: var(--color-muted);
+    font-size: 17px;
+    line-height: 1.7;
+  }
+  .seo-hero__copy > .button {
+    max-width: 100%;
+    gap: 16px;
+    text-wrap: pretty;
+  }
+  .seo-hero__secondary {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: fit-content;
+    min-height: 44px;
+    margin-top: 8px;
+    color: #59674f;
+    font-size: 14px;
+    line-height: 1.6;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  h2 {
+    margin: 0;
+    font-size: clamp(30px, 3.3vw, 46px);
+    font-weight: 500;
+    line-height: 1.13;
+    letter-spacing: -0.04em;
+    text-wrap: balance;
+  }
+  .seo-page__heading {
+    max-width: 790px;
+    margin-bottom: 40px;
+  }
+  .seo-page__heading > p:not(.seo-page__label) {
+    margin: 24px 0 0;
+    color: var(--color-muted);
+    font-size: 16px;
+    line-height: 1.7;
+  }
+  .journey {
+    padding-block: 64px 80px;
+    border-top: 1px solid var(--color-line);
+  }
+  .journey__steps {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin: 0;
+    padding: 0;
+    border: 1px solid #d4d9cd;
+    border-radius: 18px;
+    background: #e7e9e0;
+    list-style: none;
+  }
+  .journey__steps > li {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 28px;
+  }
+  .journey__steps > li + li {
+    border-left: 1px solid #cbd2c1;
+  }
+  .journey__step--search {
+    --journey-icon-color: #a67838;
+  }
+  .journey__step--compare {
+    --journey-icon-color: #a96553;
+  }
+  .journey__step--contact {
+    --journey-icon-color: #617858;
+  }
+  .journey__icon {
+    flex-shrink: 0;
+    color: var(--journey-icon-color);
+  }
+  .journey h3 {
+    margin: 22px 0 12px;
+    font-size: 24px;
+    font-weight: 500;
+    letter-spacing: -0.025em;
+    line-height: 1.2;
+  }
+  .journey__steps p {
+    margin: 0 0 24px;
+    color: #535d49;
+    font-size: 15px;
+    line-height: 1.7;
+  }
+  .journey__example {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 12px;
+    min-height: 128px;
+    margin-top: auto;
+    padding: 14px;
+    border: 1px solid #d4d9cd;
+    border-radius: 8px;
+    background: #fff;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+  .journey__example-rows {
+    display: grid;
+    gap: 6px;
+  }
+  .journey__example-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .journey__example-icon {
+    color: var(--journey-icon-color);
+  }
+  .journey__example-caption {
+    color: #535d49;
+    font-size: 12px;
+    line-height: 1.6;
+  }
+  .journey__takeaway {
+    margin: 28px 0 0;
+    padding: clamp(24px, 3vw, 36px);
+    border-left: 3px solid #a67838;
+    border-radius: 8px;
+    background: #f0e9de;
+    color: #24211d;
+  }
+  .journey__takeaway-label {
+    margin: 0 0 12px;
+    color: #605a52;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    line-height: 1.6;
+  }
+  .journey__takeaway h3 {
+    max-width: 39ch;
+    margin: 0;
+    font-size: clamp(24px, 2.5vw, 34px);
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+  .journey__takeaway-description {
+    max-width: 75ch;
+    margin: 16px 0 0;
+    color: #605a52;
+    font-size: 16px;
+    line-height: 1.7;
+    text-wrap: pretty;
+  }
+  .work {
+    padding-block: 80px;
+    background: #eeefe9;
+  }
+  .work__layout {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: 40px 64px;
+  }
+  .work__intro > p:last-child {
+    max-width: 35ch;
+    margin: 28px 0 0;
+    color: #59674f;
+    font-size: 16px;
+    line-height: 1.7;
+  }
+  .work__modules {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px 28px;
+  }
+  .work__module {
+    border-top: 1px solid #cbd2c1;
+    padding-top: 20px;
+  }
+  .work__icon {
+    margin-bottom: 12px;
+  }
+  .work__icon--analysis {
+    color: #a67838;
+  }
+  .work__icon--information {
+    color: #777265;
+  }
+  .work__icon--reviews {
+    color: #c9a227;
+  }
+  .work__icon--tracking {
+    color: #617858;
+  }
+  .work__label {
+    margin: 0 0 12px;
+    color: #59674f;
+    font-size: 11px;
+    line-height: 1.6;
+  }
+  .work h3 {
+    margin: 0 0 16px;
+    font-size: 21px;
+    font-weight: 500;
+    letter-spacing: -0.025em;
+    line-height: 1.25;
+  }
+  .work__module > p:not(.work__label) {
+    margin: 0;
+    color: #59674f;
+    font-size: 14px;
+    line-height: 1.7;
+  }
+  .work__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    margin-top: 8px;
+    color: #47563e;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.5;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .work__link:hover {
+    color: var(--color-ink);
+  }
+  .work__scope {
+    grid-column: 1 / -1;
+    max-width: 100ch;
+    margin: 0;
+    color: #59674f;
+    font-size: 12px;
+    line-height: 1.7;
+  }
+  .faq {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: 64px;
+    padding-block: 80px;
+    border-top: 1px solid var(--color-line);
+  }
+  .faq__intro > p:not(.seo-page__label) {
+    max-width: 35ch;
+    margin: 24px 0 0;
+    color: var(--color-muted);
+    font-size: 16px;
+    line-height: 1.7;
+  }
+  .faq__links {
+    margin-top: 16px;
+  }
+  .faq details {
+    border-bottom: 1px solid var(--color-line);
+  }
+  .faq summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    min-height: 64px;
+    padding-block: 20px;
+    font-size: 16px;
+    line-height: 1.5;
+    font-weight: 500;
+    cursor: pointer;
+    list-style: none;
+  }
+  .faq summary::-webkit-details-marker {
+    display: none;
+  }
+  .faq__indicator {
+    position: relative;
+    flex-shrink: 0;
+    width: 14px;
+    height: 14px;
+  }
+  .faq__indicator::before,
+  .faq__indicator::after {
+    content: "";
+    position: absolute;
+    top: 6px;
+    left: 0;
+    width: 14px;
+    height: 1px;
+    background: #59674f;
+  }
+  .faq__indicator::after {
+    transform: rotate(90deg);
+  }
+  .faq details[open] .faq__indicator::after {
+    display: none;
+  }
+  .faq details > p {
+    margin: 0 0 13px;
+    padding-right: 32px;
+    color: var(--color-muted);
+    font-size: 15px;
+    line-height: 1.8;
+  }
+  .faq details > p:last-child {
+    margin-bottom: 24px;
+  }
+  .faq strong {
+    font-weight: 650;
+    color: var(--color-ink);
+  }
+  .faq em {
+    font-synthesis: style;
+  }
+  .faq summary:hover {
+    color: #47563e;
+  }
+  @media (max-width: 1023px) {
+    .seo-hero__layout {
+      gap: 28px;
+    }
+    .work__layout,
+    .faq {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .work__intro {
+      max-width: 680px;
+    }
+    .work__intro > p:last-child {
+      max-width: 60ch;
+    }
+    .journey__steps > li {
+      padding: 22px;
+    }
+  }
+  @media (max-width: 959px) {
+    .seo-hero__layout {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 36px;
+    }
+    .seo-hero h1 {
+      max-width: 22ch;
+      font-size: clamp(36px, 6.5vw, 56px);
+    }
+  }
+  @media (max-width: 767px) {
+    .seo-hero {
+      padding-top: calc(var(--header-height) + 20px);
+      padding-bottom: 64px;
+    }
+    .seo-hero__breadcrumb {
+      margin-bottom: 20px;
+    }
+    .seo-hero__description {
+      font-size: 16px;
+    }
+    .journey,
+    .faq,
+    .work {
+      padding-block: 64px;
+    }
+    .journey__steps,
+    .work__modules {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .journey__steps > li {
+      padding: 24px;
+    }
+    .journey__steps > li + li {
+      border-left: 0;
+      border-top: 1px solid #cbd2c1;
+    }
+    .faq {
+      gap: 28px;
+    }
+  }
+</style>

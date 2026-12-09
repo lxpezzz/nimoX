@@ -1,0 +1,189 @@
+---
+import LegalLayout from "../layouts/LegalLayout.astro";
+import LegalIdentity from "../components/legal/LegalIdentity.astro";
+import { legal, legalSources, pendingValue } from "../data/legal";
+import { site } from "../data/site";
+const sections = [
+  { id: "responsable", title: "Responsable" },
+  { id: "datos", title: "Datos tratados" },
+  { id: "finalidades", title: "Finalidades y bases jurídicas" },
+  { id: "conservacion", title: "Conservación" },
+  { id: "proveedores", title: "Destinatarios y proveedores" },
+  { id: "transferencias", title: "Transferencias internacionales" },
+  { id: "derechos", title: "Tus derechos" },
+  { id: "seguridad", title: "Seguridad y cambios" },
+];
+---
+
+<LegalLayout
+  title="Política de privacidad"
+  description={`Cómo trata ${site.name} los datos de consultas y presupuestos, qué proveedores intervienen y cómo ejercer tus derechos.`}
+  sections={sections}
+>
+  <section id="responsable">
+    <h2>1. Responsable del tratamiento</h2>
+    <LegalIdentity />
+    <p>
+      Esta política describe las consultas recibidas por formulario, correo,
+      teléfono y WhatsApp. Los formularios envían los datos a través de Web3Forms.
+      La identificación de todos los proveedores y sus condiciones sigue pendiente
+      de completar, como se indica en los apartados siguientes.
+    </p>
+  </section>
+  <section id="datos">
+    <h2>2. Qué datos tratamos</h2>
+    <p>
+      Los formularios recogen nombre, correo y mensaje. Según el servicio, pueden
+      incluir teléfono o empresa opcionales, servicio de interés, producto,
+      cantidad, plan SEO y resumen del presupuesto. También se transmite la
+      aceptación de privacidad y la página de origen.
+    </p>
+    <p>
+      Por correo, teléfono o WhatsApp tratamos la información que comuniques y la
+      necesaria para mantener la conversación. No envíes datos sensibles,
+      contraseñas ni documentos de identidad en una consulta comercial.
+      Los campos obligatorios se identifican en cada formulario; sin ellos no
+      puede tramitarse el envío por ese canal.
+    </p>
+    <p>
+      La calculadora funciona en tu navegador sin pedir datos de contacto.
+      Su resultado no se envía automáticamente: se incorpora al formulario si
+      solicitas ese presupuesto, o al mensaje de WhatsApp que decides enviar.
+      Algunas selecciones de servicio se reflejan en la dirección de la página
+      y pueden quedar en el historial del navegador. La aplicación no guarda
+      formularios ni presupuestos en almacenamiento persistente del navegador.
+    </p>
+    <p>
+      No hay analítica ni publicidad integradas en la aplicación. El alojamiento
+      y el servicio de formularios pueden tratar datos técnicos, como la IP y los
+      datos de la petición, para prestar el servicio y prevenir abusos.
+      Los registros y la configuración efectiva del alojamiento están pendientes
+      de verificar.
+    </p>
+  </section>
+  <section id="finalidades">
+    <h2>3. Para qué usamos tus datos y con qué base</h2>
+    <ul>
+      <li><strong>Preparar el presupuesto que solicitas y gestionar el contrato:</strong>
+        medidas precontractuales y ejecución del contrato, artículo 6.1.b del RGPD.</li>
+      <li><strong>Atender otras consultas voluntarias:</strong> consentimiento para
+        responderlas, artículo 6.1.a del RGPD. Puedes retirarlo en cualquier momento.</li>
+      <li><strong>Facturación y obligaciones legales cuando exista contratación:</strong>
+        cumplimiento de obligaciones legales, artículo 6.1.c del RGPD.</li>
+      <li><strong>Defensa de reclamaciones:</strong> interés legítimo en la defensa
+        de derechos cuando proceda, artículo 6.1.f del RGPD.</li>
+    </ul>
+    <p>
+      La finalidad, necesidad y base jurídica de los registros técnicos deben
+      concretarse con la configuración real del alojamiento antes de cerrar esta revisión.
+    </p>
+    <p>
+      La aceptación de privacidad no supone contratar ni autoriza publicidad.
+      Esta web no ofrece suscripciones a campañas ni realiza perfiles comerciales
+      o decisiones automatizadas con efectos jurídicos.
+    </p>
+  </section>
+  <section id="conservacion">
+    <h2>4. Cuánto tiempo conservamos los datos</h2>
+    <p>
+      Las consultas se conservan durante el tiempo necesario para atenderlas y
+      realizar las gestiones solicitadas. Si hay contratación, la documentación
+      se conserva durante los plazos legales aplicables y, cuando corresponda,
+      bloqueada para atender responsabilidades.
+    </p>
+    <p>
+      Criterios operativos por tipo de consulta, documentación y proveedor:
+      {pendingValue(legal.retentionSchedule)}. Falta concretar la eliminación
+      en el correo, WhatsApp y Web3Forms, así como la conservación de registros
+      y copias del alojamiento.
+    </p>
+    <p>
+      La documentación consultada de Web3Forms contempla conservar envíos hasta
+      tres años. Ese máximo del proveedor no es un plazo aprobado por {site.name}:
+      deben verificarse el plan, la configuración y las opciones de eliminación.
+    </p>
+  </section>
+  <section id="proveedores">
+    <h2>5. Quién recibe los datos</h2>
+    <p>
+      Las consultas se destinan a {site.name}. Los proveedores necesarios para
+      recibirlas y gestionarlas pueden tratar datos en la prestación de sus
+      servicios. También podrán comunicarse a autoridades cuando exista una
+      obligación legal.
+    </p>
+    <ul>
+      <li><strong>Formularios — Web3Forms:</strong> recibe, filtra y reenvía el
+        formulario y sus datos técnicos. Su documentación identifica a
+        Web3Creative como encargado. Están pendientes de verificar las condiciones
+        de la cuenta, el <a href={legalSources.web3formsDpa}>acuerdo de tratamiento</a>
+        y los subencargados aplicables.</li>
+      <li><strong>Alojamiento:</strong> {pendingValue(legal.hostingProvider)}.
+        LucusHost es el proveedor previsto, no confirmado como contratado.
+        Ubicación efectiva de servidores y copias: {pendingValue(legal.hostingLocation)}.</li>
+      <li><strong>Correo receptor de formularios:</strong> {pendingValue(legal.emailProvider)}.
+        El correo público de contacto no acredita cuál es el buzón configurado
+        ni las condiciones de su proveedor.</li>
+      <li><strong>WhatsApp:</strong> se abre mediante un enlace externo, no un chat
+        incrustado. Si lo utilizas, se aplican también las condiciones del servicio.
+        Queda pendiente verificar el tipo de cuenta y sus condiciones de tratamiento.</li>
+    </ul>
+  </section>
+  <section id="transferencias">
+    <h2>6. Transferencias internacionales</h2>
+    <p>
+      Web3Creative declara operar desde India y utilizar infraestructura en
+      distintas regiones. El envío de formularios a Web3Forms puede implicar
+      tratamiento fuera del Espacio Económico Europeo. Su acuerdo menciona
+      cláusulas contractuales tipo para determinadas transferencias.
+    </p>
+    <p>
+      Quedan por verificar los países, subencargados y garantías que se aplican
+      a la cuenta utilizada, así como las transferencias del correo, alojamiento
+      y WhatsApp. No se afirma que alojar la web en España mantenga todos los datos
+      en España o en la Unión Europea.
+    </p>
+    <p>
+      Puedes consultar la <a href={legalSources.web3formsPrivacy}>política de
+      privacidad de Web3Forms</a> y su <a href={legalSources.web3formsDpa}>acuerdo
+      de tratamiento</a>. La identificación de las garantías efectivas y del medio
+      para obtener copia está pendiente de completar; estas referencias no
+      acreditan por sí solas su aplicación a la cuenta.
+    </p>
+  </section>
+  <section id="derechos">
+    <h2>7. Cómo ejercer tus derechos</h2>
+    <p>
+      Puedes solicitar acceso, rectificación, supresión, limitación, oposición y
+      portabilidad en los supuestos legales, y retirar el consentimiento cuando
+      sea la base del tratamiento. La retirada no afecta a los tratamientos
+      anteriores lícitos ni a la conservación exigida por otra base jurídica.
+    </p>
+    <p>
+      Escríbenos a <a href={`mailto:${legal.email}`}>{legal.email}</a> o al
+      domicilio {legal.address}. Indica el derecho que quieres ejercer.
+      No envíes documentación de identidad salvo que sea necesaria para verificar
+      tu solicitud.
+    </p>
+    <p>
+      El plazo habitual de respuesta es un mes desde la recepción, con las
+      ampliaciones y condiciones previstas en el RGPD. Puedes reclamar ante la
+      <a href={legalSources.aepd}>Agencia Española de Protección de Datos</a>
+      sin tener que acudir primero a {site.name}.
+    </p>
+  </section>
+  <section id="seguridad">
+    <h2>8. Seguridad y cambios</h2>
+    <p>
+      Los datos deben tratarse con confidencialidad y medidas proporcionadas al
+      riesgo. Queda pendiente documentar las medidas efectivas de los proveedores;
+      no se garantiza seguridad absoluta ni se declaran certificaciones no verificadas.
+      Los cambios en tratamientos o proveedores deben reflejarse en esta política
+      antes de aplicarlos y requerirán consentimiento cuando corresponda.
+    </p>
+    <p>
+      Referencias: <a href={legalSources.gdpr}>RGPD</a>,
+      <a href={legalSources.lopdgdd}>LOPDGDD</a> y
+      <a href="/politica-de-cookies/">política de cookies</a>.
+    </p>
+  </section>
+</LegalLayout>

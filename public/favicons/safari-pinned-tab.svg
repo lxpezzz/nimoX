@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none">
+  <defs>
+    <path id="xBackPath" d="M 682 427 L 736 427 C 756 427, 767 437, 779 452 L 810 488 L 848 517 L 926 609 L 868 609 C 849 609, 838 599, 825 583 L 760 517 L 682 427 Z"/>
+    <path id="xFrontPath" d="M 691 609 L 826 454 C 840 437, 851 427, 872 427 L 925 427 L 790 582 C 776 599, 765 609, 744 609 Z"/>
+    <clipPath id="clipBack"><use href="#xBackPath"/></clipPath>
+    <clipPath id="clipFront"><use href="#xFrontPath"/></clipPath>
+  </defs>
+  <g transform="translate(128.00 128.00) scale(0.902295) translate(-804 -518)">
+    <use href="#xBackPath" fill="#000000"/>
+    <use href="#xFrontPath" fill="#000000"/>
+  </g>
+</svg>

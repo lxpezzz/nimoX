@@ -1,0 +1,16 @@
+/* =====================================================================
+   nimoX — Brand Design Tokens (extraídos exactamente del logotipo)
+   ===================================================================== */
+:root {
+  /* Colores principales de marca */
+  --nimox-navy: #13192b;            /* Tipografía "nimo" / fondos dark */
+  --nimox-terracotta: #db5d3c;      /* Naranja terracota principal "X" */
+  --nimox-terracotta-dark: #c14b2f; /* Sombra/pliegue inferior "X" */
+  --nimox-terracotta-deep: #9e391f; /* Hover / acento oscuro */
+  --nimox-coral-light: #ea7a5b;     /* Brillo superior cinta "X" */
+  --nimox-cream: #faf8f4;           /* Fondo crema cálido original */
+  --nimox-white: #ffffff;           /* Blanco puro */
+
+  /* Gradiente de firma de la "X" */
+  --nimox-gradient-accent: linear-gradient(135deg, #ea7a5b 0%, #db5d3c 50%, #c14b2f 100%);
+}

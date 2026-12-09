@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 832 204" fill="none">
+  <defs>
+    <path id="xBackPath" d="M 682 427 L 736 427 C 756 427, 767 437, 779 452 L 810 488 L 848 517 L 926 609 L 868 609 C 849 609, 838 599, 825 583 L 760 517 L 682 427 Z"/>
+    <path id="xFrontPath" d="M 691 609 L 826 454 C 840 437, 851 427, 872 427 L 925 427 L 790 582 C 776 599, 765 609, 744 609 Z"/>
+    <clipPath id="clipBack"><use href="#xBackPath"/></clipPath>
+    <clipPath id="clipFront"><use href="#xFrontPath"/></clipPath>
+  </defs>
+  <g transform="translate(-95.00 -410.00)">
+    <g id="wordmark-nimo" fill="#13192b">
+      <path d="M 96 609 L 96 528 C 96 490, 122 471.5, 161 471.5 C 200 471.5, 226 490, 226 528 L 226 609 L 188 609 L 188 532 C 188 513, 177 504, 161 504 C 145 504, 134 513, 134 532 L 134 609 Z"/>
+      <circle cx="274" cy="434" r="23.5"/>
+      <rect x="255" y="474" width="38" height="135"/>
+      <path d="M 322 609 L 322 528 C 322 490, 347 471.5, 384 471.5 C 405 471.5, 421 478.5, 429.5 490 C 438 478.5, 454 471.5, 475 471.5 C 512 471.5, 537 490, 537 528 L 537 609 L 499 609 L 499 532 C 499 513, 489 504, 473.5 504 C 458 504, 448 513, 448 532 L 448 609 L 411 609 L 411 532 C 411 513, 401 504, 385.5 504 C 370 504, 360 513, 360 532 L 360 609 Z"/>
+      <path fill-rule="evenodd" d="M 629.5 471.5 A 71.5 70.5 0 1 1 629.49 471.5 Z M 629.5 504 A 34 37.5 0 1 0 629.51 504 Z"/>
+    </g>
+    <g id="symbol-x">
+      <use href="#xBackPath" fill="#13192b"/>
+      <use href="#xFrontPath" fill="#13192b"/>
+    </g>
+  </g>
+</svg>

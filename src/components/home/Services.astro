@@ -1,0 +1,171 @@
+---
+import { services, getServiceHref } from "../../data/services";
+import ServiceCard from "../services/ServiceCard.astro";
+import WebScene from "../services/WebScene.astro";
+import LocalScene from "../services/LocalScene.astro";
+import DigitalScene from "../services/DigitalScene.astro";
+import SectionCta from "../ui/SectionCta.astro";
+
+const pageFiles = Object.keys(import.meta.glob("../../pages/**/*.{astro,md}"));
+const scenes = { web: WebScene, local: LocalScene, digital: DigitalScene };
+---
+
+<div class="services-surface">
+  <section
+    id="servicios"
+    class="services section container"
+    aria-labelledby="services-title"
+  >
+    <div class="services__heading">
+      <div class="services__title-col">
+        <p class="services__label">01 / SERVICIOS</p>
+        <h2 class="section-title" id="services-title">
+          <span class="services__title-lead">Soluciones digitales</span>
+          <span class="services__title-focus">para tu negocio.</span>
+        </h2>
+      </div>
+      <p class="services__description">
+        Desde Castellón de la Plana ayudamos a negocios a crecer con webs a
+        medida, SEO local y soportes QR/NFC.
+      </p>
+    </div>
+    <div class="services__bento">
+      {
+        services.map((service) => {
+          const Scene = scenes[service.scene];
+          const publishedHref = getServiceHref(service, pageFiles);
+          return (
+            <ServiceCard
+              service={service}
+              href={publishedHref ?? "#contacto"}
+              pending={!publishedHref}
+            >
+              <Scene />
+            </ServiceCard>
+          );
+        })
+      }
+    </div>
+    <SectionCta
+      label="Cuéntanos qué necesitas"
+      href="#contacto"
+      variant="button"
+    />
+  </section>
+</div>
+
+<style>
+  .services-surface {
+    position: relative;
+    isolation: isolate;
+    min-height: 100svh;
+    overflow-x: clip;
+    background: #f4f1eb;
+    color: #171717;
+  }
+  .services {
+    width: min(100% - var(--gutter) * 2, 1260px);
+    padding-block: 112px 76px;
+  }
+  .services :global(.section-cta) {
+    margin-top: 32px;
+  }
+  .services__heading {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+    align-items: end;
+    gap: 20px 48px;
+    margin: 0 0 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #ddd8cf;
+    text-align: left;
+  }
+  .services__label {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0 0 10px;
+    color: #57524d;
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .services__label::before {
+    content: "";
+    display: block;
+    width: 24px;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.5;
+  }
+  .services__heading h2 {
+    margin: 0;
+    font-size: clamp(32px, 3.3vw, 48px);
+    font-weight: 550;
+    line-height: 0.98;
+    letter-spacing: -0.045em;
+    text-wrap: normal;
+  }
+  .services__title-lead {
+    display: block;
+    color: #171717;
+    font-weight: 580;
+  }
+  .services__title-focus {
+    display: block;
+    margin-top: 0.06em;
+    color: #66615b;
+    font-weight: 380;
+  }
+  .services__description {
+    max-width: 34ch;
+    margin: 0 0 4px auto;
+    color: #55504b;
+    font-size: 15px;
+    line-height: 1.52;
+  }
+  .services__bento {
+    display: grid;
+    grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr);
+    gap: 16px;
+    align-items: stretch;
+  }
+  @media (max-width: 1023px) {
+    .services__heading {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 18px;
+      margin-bottom: 36px;
+      padding-bottom: 24px;
+    }
+    .services__description {
+      margin: 0;
+      max-width: 48ch;
+    }
+    .services__bento {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  @media (max-width: 767px) {
+    .services {
+      padding-block: 72px;
+    }
+    .services__heading {
+      margin-bottom: 28px;
+      padding-bottom: 20px;
+    }
+    .services__heading h2 {
+      font-size: clamp(34px, 9.2vw, 48px);
+    }
+    .services__label {
+      margin-bottom: 14px;
+    }
+    .services__description {
+      font-size: 15px;
+    }
+    .services__bento {
+      gap: 18px;
+    }
+  }
+</style>

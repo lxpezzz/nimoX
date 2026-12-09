@@ -1,0 +1,107 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/layout/Header.astro';
+import Hero from '../components/home/Hero.astro';
+import Services from '../components/home/Services.astro';
+import Connections from '../components/home/Connections.astro';
+import Projects from '../components/home/Projects.astro';
+import Process from '../components/home/Process.astro';
+import Contact from '../components/home/Contact.astro';
+import Footer from '../components/layout/Footer.astro';
+import { heroScene } from '../data/hero-scene';
+import { site } from '../data/site';
+import { brand } from '../data/brand';
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': ['ProfessionalService', 'LocalBusiness'],
+  '@id': `${site.url}/#business`,
+  name: site.name,
+  url: `${site.url}/`,
+  logo: new URL(brand.logo, site.url).href,
+  image: new URL(brand.socialImage, site.url).href,
+  description: site.description,
+  telephone: `+34 ${site.phone}`,
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Castellón de la Plana',
+    postalCode: '12004',
+    addressRegion: 'Castellón',
+    addressCountry: 'ES',
+  },
+  areaServed: [
+    { '@type': 'City', name: 'Castellón de la Plana' },
+    { '@type': 'AdministrativeArea', name: 'Provincia de Castellón' },
+  ],
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Servicios digitales',
+    itemListElement: ['Diseño web', 'SEO local', 'Productos QR y NFC'].map(
+      (name) => ({
+        '@type': 'Offer',
+        itemOffered: { '@type': 'Service', name },
+      }),
+    ),
+  },
+};
+
+const structuredData = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': `${site.url}/#website`,
+    url: `${site.url}/`,
+    name: site.name,
+    inLanguage: 'es-ES',
+    publisher: { '@id': `${site.url}/#business` },
+  },
+];
+---
+<BaseLayout
+  title={site.title}
+  description={site.description}
+  structuredData={structuredData}
+>
+  <Fragment slot="head">
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    <link
+      rel="preload"
+      as="image"
+      href={heroScene.image}
+      type="image/webp"
+      media="(min-width: 1024px) and (min-height: 520px) and (min-aspect-ratio: 136/100)"
+      fetchpriority="high"
+    />
+    <link
+      rel="preload"
+      as="image"
+      href={heroScene.wallBackgroundImage}
+      type="image/webp"
+      media="(max-width: 1023px), (max-height: 519px), (max-aspect-ratio: 135/100)"
+      fetchpriority="high"
+    />
+  </Fragment>
+  <Header />
+  <main id="contenido">
+    <Hero />
+    <Services />
+    <Connections />
+    <Projects />
+    <Process />
+    <Contact
+      description="Trabajamos desde Castellón de la Plana con autónomos y pymes de toda la provincia y en remoto. Cuéntanos tu idea y te ayudamos a darle forma."
+    >
+      <Fragment slot="title">Algo bueno empieza <span class="home-contact-accent">aquí.</span></Fragment>
+    </Contact>
+  </main>
+  <Footer />
+</BaseLayout>
+
+<style>
+  .home-contact-accent {
+    color: #e4c4b5;
+    font-style: italic;
+    font-synthesis: style;
+    font-weight: 550;
+  }
+</style>
